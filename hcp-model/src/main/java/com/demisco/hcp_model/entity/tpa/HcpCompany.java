@@ -1,11 +1,10 @@
-package com.demisco.hcp_model.entity;
+package com.demisco.hcp_model.entity.tpa;
 
+import com.demisco.hcp_model.entity.AuditModel;
 import com.demisco.hcp_model.enums.Schemas;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,14 +17,20 @@ import lombok.Setter;
 @NoArgsConstructor
 @Entity
 @Table(name = "hcp_company", schema = Schemas.TPA)
-public class hcpCompany extends AuditModel{
+@SequenceGenerator(
+        name = "hcp_company_seq_generator",
+        sequenceName = "hcp_company_seq",
+        schema = Schemas.TPA,
+        allocationSize = 1
+)
+public class HcpCompany extends AuditModel {
 
 
     @Column(name = "name")
-    private  String name;
+    private String name;
 
     @Column(name = "code")
-    private  String code;
+    private String code;
 
     @Column(name = "siamCode")
     private String siamCode;
