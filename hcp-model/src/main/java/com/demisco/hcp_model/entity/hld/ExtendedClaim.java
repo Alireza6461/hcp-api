@@ -1,11 +1,12 @@
 package com.demisco.hcp_model.entity.hld;
 
 
-import com.demisco.hcp_model.entity.AuditModel;
+import com.demisco.hcp_model.entity.security.AuditModel;
 import com.demisco.hcp_model.entity.tpa.HcpPerson;
 import com.demisco.hcp_model.enums.Schemas;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
@@ -22,7 +23,11 @@ import lombok.Setter;
 @NoArgsConstructor
 @Table(name = "extended_claim", schema = Schemas.HLD)
 @Entity
-public class ExtendedClaim extends AuditModel {
+public class ExtendedClaim extends AuditModel<Long> {
+
+    @Id
+    @Column(nullable = false, length = 19)
+    private Long id;
 
     @OneToOne
     @MapsId

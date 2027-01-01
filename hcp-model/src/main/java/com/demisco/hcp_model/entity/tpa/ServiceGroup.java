@@ -1,9 +1,10 @@
 package com.demisco.hcp_model.entity.tpa;
 
-import com.demisco.hcp_model.entity.AuditModel;
+import com.demisco.hcp_model.entity.security.AuditModel;
 import com.demisco.hcp_model.enums.Schemas;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -19,7 +20,11 @@ import lombok.Setter;
         schema = Schemas.TPA,
         allocationSize = 1
 )
-public class ServiceGroup extends AuditModel {
+public class ServiceGroup extends AuditModel<Long> {
+
+    @Id
+    @Column(nullable = false, length = 19)
+    private Long id;
 
     @Column
     private String code;

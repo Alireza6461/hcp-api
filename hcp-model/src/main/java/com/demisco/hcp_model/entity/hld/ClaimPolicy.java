@@ -1,11 +1,12 @@
 package com.demisco.hcp_model.entity.hld;
 
-import com.demisco.hcp_model.entity.AuditModel;
+import com.demisco.hcp_model.entity.security.AuditModel;
 import com.demisco.hcp_model.entity.hli.ApplicationProductCoverage;
 import com.demisco.hcp_model.entity.hli.Policy;
 import com.demisco.hcp_model.enums.Schemas;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
@@ -27,7 +28,11 @@ import lombok.Setter;
         schema = Schemas.HLD,
         allocationSize = 1
 )
-public class ClaimPolicy extends AuditModel {
+public class ClaimPolicy extends AuditModel<Long> {
+
+    @Id
+    @Column(nullable = false, length = 19)
+    private Long id;
 
     @Column
     private String nationalCode;

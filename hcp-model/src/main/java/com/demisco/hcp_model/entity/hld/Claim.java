@@ -1,12 +1,13 @@
 package com.demisco.hcp_model.entity.hld;
 
-import com.demisco.hcp_model.entity.AuditModel;
+import com.demisco.hcp_model.entity.security.AuditTimeStampModel;
 import com.demisco.hcp_model.entity.tpa.HcpCompany;
 import com.demisco.hcp_model.entity.tpa.ServiceGroup;
 import com.demisco.hcp_model.enums.Schemas;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -30,8 +31,11 @@ import java.util.Date;
         schema = Schemas.HLD,
         allocationSize = 1
 )
-public class Claim extends AuditModel {
+public class Claim extends AuditTimeStampModel<Long> {
 
+    @Id
+    @Column(nullable = false, length = 19)
+    private Long id;
 
     @Column
     private String claimNumber;

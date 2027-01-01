@@ -21,6 +21,8 @@
 
 	<properties>
 		<java.version>25</java.version>
+		<sonar.projectKey>com.demisco:hcp-api</sonar.projectKey>
+		<sonar.maven.scanAll>true</sonar.maven.scanAll>
 	</properties>
 
 	<dependencies>
@@ -32,6 +34,15 @@
 	</dependencies>
 
 	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.sonarsource.scanner.maven</groupId>
+					<artifactId>sonar-maven-plugin</artifactId>
+					<version>5.9.0.7382</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
