@@ -10,7 +10,7 @@ import java.util.Date;
 @MappedSuperclass
 @Setter
 @Getter
-public class effectiveModel <T extends Number> extends AuditModel<T> {
+public class EffectiveModel<T extends Number> extends AuditModel<T> {
 
     private Date effectiveDate;
 
